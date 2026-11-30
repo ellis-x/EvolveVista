@@ -4,7 +4,7 @@ The page keeps one connection open (server-sent events). The server pushes a sna
 changed, and nothing otherwise; to notice, it compares the modification times of the files the snapshot reads
 once a second. It listens on 127.0.0.1 only and answers only pages carrying the token from the printed address.
 
-The snapshot is InfiniEvolve's own (infinievolve.snapshot) when InfiniEvolve is installed and the directory
+The snapshot is ELLIS's own (ellis.snapshot) when ELLIS is installed and the directory
 is one of its campaigns, else this package's reader (campaign.py), which also reads the older infra-evolve
 layout. A caller may pass its own reader.
 
@@ -42,15 +42,18 @@ class Reader(NamedTuple):
 
 
 def reader_for(root: Path) -> Reader:
-    """InfiniEvolve's snapshot for one of its campaigns when it is installed; this package's reader otherwise."""
+    """ELLIS's snapshot for one of its campaigns when it is installed; this package's reader otherwise."""
     try:
-        from infinievolve.snapshot import snapshot, stamp
+        from ellis.snapshot import snapshot, stamp
     except ImportError:
-        return Reader(campaign.snapshot, campaign.stamp)
+        try:   # installs made before the project was renamed from InfiniEvolve
+            from infinievolve.snapshot import snapshot, stamp
+        except ImportError:
+            return Reader(campaign.snapshot, campaign.stamp)
     try:
         snapshot(root)
         return Reader(snapshot, stamp)
-    except Exception:   # not an InfiniEvolve campaign, e.g. the older layout
+    except Exception:   # not an ELLIS campaign, e.g. the older layout
         return Reader(campaign.snapshot, campaign.stamp)
 
 

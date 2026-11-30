@@ -15,7 +15,7 @@ ANALYST_HELP = ("an agent the reader may pick to analyse a session: <agent>[/<mo
 
 
 def add_arguments(parser: argparse.ArgumentParser) -> None:
-    """The options of the page, shared with `infinievolve watch` and `infinievolve run --watch`."""
+    """The options of the page, shared with `ellis watch` and `ellis run --watch`."""
     parser.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"the page's port (default {DEFAULT_PORT})")
     parser.add_argument("--open", action="store_true", help="open the page in the browser")
     parser.add_argument("--analyst", action="append", default=[], metavar="AGENT", help=ANALYST_HELP)
@@ -38,7 +38,7 @@ def serve(root: Path, args, reader=None):
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="evolve-vista", description=__doc__)
-    parser.add_argument("campaign", type=Path, help="an InfiniEvolve campaign directory")
+    parser.add_argument("campaign", type=Path, help="an ELLIS campaign directory")
     add_arguments(parser)
     args = parser.parse_args(argv)
     try:

@@ -1,6 +1,6 @@
-"""The page on a real InfiniEvolve campaign (the golf example, run once), read with InfiniEvolve's own snapshot.
+"""The page on a real ELLIS campaign (the golf example, run once), read with ELLIS's own snapshot.
 
-Runs where InfiniEvolve is installed beside this package, from a checkout that has its examples."""
+Runs where ELLIS is installed beside this package, from a checkout that has its examples."""
 from __future__ import annotations
 
 import http.client
@@ -16,28 +16,29 @@ import urllib.request
 
 import pytest
 
-infinievolve = pytest.importorskip("infinievolve")
-from infinievolve.cli import main  # noqa: E402
+pytest.importorskip("ellis.snapshot")   # not the unrelated PyPI package of the same name
+import ellis  # noqa: E402
+from ellis.cli import main  # noqa: E402
 
 from evolve_vista import Analysts, start  # noqa: E402
 from evolve_vista.server import STATIC, VistaServer  # noqa: E402
 
-EXAMPLE = Path(infinievolve.__file__).resolve().parents[1] / "examples" / "golf"
+EXAMPLE = Path(ellis.__file__).resolve().parents[1] / "examples" / "golf"
 
 
 @pytest.fixture(scope="module")
 def golf(tmp_path_factory):
     """Nine sessions, the best at s005, three duplicates."""
     if shutil.which("git") is None or not EXAMPLE.is_dir():
-        pytest.skip("needs git and InfiniEvolve's examples")
+        pytest.skip("needs git and ELLIS's examples")
     task = tmp_path_factory.mktemp("watch") / "golf"
     shutil.copytree(EXAMPLE, task, ignore=shutil.ignore_patterns("__pycache__", "runs"))
     assert main(["run", str(task)]) == 0
     return task / "runs" / "default"
 
 
-def test_infinievolve_campaigns_are_read_with_its_own_snapshot(golf):
-    from infinievolve.snapshot import snapshot
+def test_ellis_campaigns_are_read_with_its_own_snapshot(golf):
+    from ellis.snapshot import snapshot
     server = start(golf, port=0)
     try:
         assert server.reader.snapshot is snapshot

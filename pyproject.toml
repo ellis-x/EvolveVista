@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "evolve-vista"
 version = "0.1.0"
-description = "Follow an InfiniEvolve campaign in the browser and open any session as a TraceVista analysis"
+description = "Follow an ELLIS campaign in the browser and open any session as a TraceVista analysis"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -13,8 +13,8 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.optional-dependencies]
-# InfiniEvolve's own snapshot of its campaigns; without it the page reads the campaign directory itself.
-infinievolve = ["infinievolve"]
+# ELLIS's own snapshot of its campaigns; without it the page reads the campaign directory itself.
+ellis = ["ellis-x"]
 
 [project.scripts]
 evolve-vista = "evolve_vista.cli:main"

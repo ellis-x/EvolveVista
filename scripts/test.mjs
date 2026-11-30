@@ -1,4 +1,4 @@
-// The page's own tests, then the server's (InfiniEvolve's integration tests run where it is installed).
+// The page's own tests, then the server's (ELLIS's integration tests run where it is installed).
 import { execFileSync } from 'node:child_process';
 const run = (cmd, args) => execFileSync(cmd, args, { stdio: 'inherit' });
 run(process.execPath, ['--no-warnings', 'viewer/scripts/test-campaign.mjs']);

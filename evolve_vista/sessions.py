@@ -1,6 +1,6 @@
 """What the page shows of a session beyond the snapshot: its time, split into development and validation.
 
-Both readers of a campaign (InfiniEvolve's snapshot and campaign.py) leave out a session's time limit, how long
+Both readers of a campaign (ELLIS's snapshot and campaign.py) leave out a session's time limit, how long
 its evaluation took and, while it runs, which phase it is in; enrich() adds them from the session's own files:
 
     input/spec.json        time_limit_seconds: the agent's time limit
