@@ -1,4 +1,4 @@
-"""Read an InfiniEvolve campaign directory into one JSON snapshot for the campaign viewer.
+"""Read an ELLIS campaign directory into one JSON snapshot for the campaign viewer.
 
 Everything comes from what the campaign has archived; nothing is inferred and no model is asked.
 
@@ -101,7 +101,7 @@ def task_events(root: Path) -> dict:
 def metric_spec(task_dir: Path) -> dict:
     meta = read_json(task_dir / "task.json", {}) or {}
     declaration = meta.get("declaration")
-    if isinstance(declaration, dict):   # InfiniEvolve
+    if isinstance(declaration, dict):   # ELLIS
         name = declaration.get("rank_by")
         spec = (declaration.get("metrics") or {}).get(name) or {}
         return {"name": name, "direction": spec.get("direction", "max"), "scale": spec.get("scale", "absolute"),
@@ -113,7 +113,7 @@ def metric_spec(task_dir: Path) -> dict:
 
 def flags_of(node: dict) -> list:
     raw = node.get("flags") or {}
-    if isinstance(raw, dict):   # InfiniEvolve: {name: {level, note}}
+    if isinstance(raw, dict):   # ELLIS: {name: {level, note}}
         return [{"name": name, "level": (flag or {}).get("level", "hard"), "note": (flag or {}).get("note", "")}
                 for name, flag in raw.items()]
     notes = node.get("flag_notes") or {}
@@ -195,7 +195,7 @@ def task_snapshot(task_dir: Path, events: dict) -> dict:
 def snapshot(root) -> dict:
     root = Path(root)
     if not (root / "config.yaml").is_file() and not (root / "tasks").is_dir():
-        raise ValueError(f"{root} is not an InfiniEvolve campaign directory")
+        raise ValueError(f"{root} is not an ELLIS campaign directory")
     events = task_events(root)
     tasks = [task_snapshot(task, events) for task in sorted((root / "tasks").glob("*"))
              if task.is_dir()] if (root / "tasks").is_dir() else []

@@ -2,7 +2,7 @@
 
 # EvolveVista
 
-**Watch an InfiniEvolve campaign evolve, live in the browser,<br>and open any of its sessions as a TraceVista analysis.**
+**Watch an ELLIS campaign evolve, live in the browser,<br>and open any of its sessions as a TraceVista analysis.**
 
 [Quick start](#quick-start) · [What the page shows](#what-the-page-shows) · [Analyse a session](#analyse-a-session) · [How it works](#how-it-works) · [TraceVista](#tracevista) · [Developing](#developing-evolvevista)
 
@@ -19,26 +19,26 @@
 
 <p align="center"><sub>One task of a campaign: the lineage of its sessions, the best-so-far curve and the details of s004 on the left; s004's TraceVista analysis, its state map and story, on the right.</sub></p>
 
-EvolveVista is the watch page of [InfiniEvolve](https://github.com/InfiniEvolve/InfiniEvolve). InfiniEvolve runs
+EvolveVista is the watch page of [ELLIS](https://github.com/ellis-x/ELLIS). ELLIS runs
 coding-agent sessions one after another, each starting from earlier work, and archives every one; EvolveVista
 reads that archive while the campaign runs, shows how each session compares with the one it started from, and
-opens any session's trajectory in [TraceVista](https://github.com/InfiniEvolve/TraceVista). It never runs a
+opens any session's trajectory in [TraceVista](https://github.com/ellis-x/TraceVista). It never runs a
 session or changes the campaign: the only files it writes are the analyses you ask for, under the campaign's
 `vista/`.
 
 ## Quick start
 
-Install the plugin once, from InfiniEvolve:
+Install the plugin once, from ELLIS:
 
 ```sh
-infinievolve install-watch      # into the Python that runs infinievolve; run it again to update
+ellis install-watch      # into the Python that runs ellis; run it again to update
 ```
 
-Then InfiniEvolve serves the page, for a campaign that is running or finished:
+Then ELLIS serves the page, for a campaign that is running or finished:
 
 ```sh
-infinievolve run mytask --watch --open      # run the campaign and watch it
-infinievolve watch mytask --open            # watch a campaign, running or finished
+ellis run mytask --watch --open      # run the campaign and watch it
+ellis watch mytask --open            # watch a campaign, running or finished
 ```
 
 `mytask` is a task directory (`--name` picks which of its runs, `default` unless given) or a campaign directory.
@@ -67,7 +67,7 @@ Everything except the analysis is read from the campaign's archive. No model is 
 
 Click **Analyse with TraceVista** above a session's log, or drag a circle of the lineage onto the log. The page
 shows that session's TraceVista analysis, the same state map the TraceVista skill makes, inside the TraceVista viewer. First the server extracts
-the session's agent log (`raw/agent.jsonl`, or `raw/agent.log` in runs made by InfiniEvolve's local adapter
+the session's agent log (`raw/agent.jsonl`, or `raw/agent.log` in runs made by ELLIS's local adapter
 before it adopted that name) with the skill's `extract_timeline.py`: redacted, images omitted.
 Then **Written by** picks who writes the analysis.
 
@@ -85,18 +85,18 @@ same checks. The page shows what the agent is doing, can stop it, and finds it a
 Each of these is offered when it is installed: Claude Code, Codex, Gemini CLI, Qwen Code, OpenCode, Cursor CLI,
 GitHub Copilot CLI, Amp, Goose and Factory Droid. Each is started unattended as its documentation describes;
 only Claude Code and Codex have been run this way here, and the page marks the others untested.
-The page picks the agent you started it from (run `infinievolve watch` inside Codex and Codex is picked),
+The page picks the agent you started it from (run `ellis watch` inside Codex and Codex is picked),
 or the first `--analyst`, until you pick another; it remembers that pick. Started over ssh or by a
 service, it cannot tell, and picks the first installed agent.
 
 `--analyst` adds a particular model, or any other agent:
 
 ```sh
-infinievolve watch mytask --analyst claude/claude-opus-5-5:high --analyst 'gemini=gemini --yolo -p "Follow the instructions on standard input."'
+ellis watch mytask --analyst claude/claude-opus-5-5:high --analyst 'gemini=gemini --yolo -p "Follow the instructions on standard input."'
 ```
 
 An analyst is `<agent>[/<model>[:<effort>]]` (`<agent>` is claude, codex, gemini, qwen, opencode, cursor,
-copilot, amp, goose or droid; effort for claude and codex) or `<name>=<shell command>`, InfiniEvolve's way of
+copilot, amp, goose or droid; effort for claude and codex) or `<name>=<shell command>`, ELLIS's way of
 naming agents. Claude Code, Codex and shell commands get the prompt on standard input; the others an
 instruction to read `PROMPT.md` (its path is also in `TRACEVISTA_PROMPT`).
 
@@ -163,9 +163,9 @@ details keep Claude Code's cost.
 
 ## How it works
 
-**Reading a campaign.** The page reads a campaign with InfiniEvolve's own snapshot (`infinievolve.snapshot`),
+**Reading a campaign.** The page reads a campaign with ELLIS's own snapshot (`ellis.snapshot`),
 so it shows the campaign exactly as the loop wrote it. A campaign in the older infra-evolve layout, which
-InfiniEvolve's snapshot does not read, opens with `evolve-vista <campaign>`, the same server with EvolveVista's
+ELLIS's snapshot does not read, opens with `evolve-vista <campaign>`, the same server with EvolveVista's
 own reader (`evolve_vista/campaign.py`).
 
 **Live, without polling.** The page keeps one connection to the server, and the server pushes a new snapshot
@@ -182,7 +182,7 @@ started with `OPENROUTER_API_KEY` and a watched session's agent uses OpenRouter.
 
 ## TraceVista
 
-[TraceVista](https://github.com/InfiniEvolve/TraceVista) is a git submodule in `third_party/TraceVista`, used as it
+[TraceVista](https://github.com/ellis-x/TraceVista) is a git submodule in `third_party/TraceVista`, used as it
 is, never copied into this repository:
 
 - the page imports its graph model, model providers, language switch and styles from its source
@@ -212,13 +212,13 @@ no Node. To change the page, in a checkout with its submodule:
 ```sh
 git submodule update --init                         # TraceVista
 npm install
-infinievolve install-watch --from .                 # this checkout, editable, into InfiniEvolve's Python
+ellis install-watch --from .                 # this checkout, editable, into ELLIS's Python
 npm run build && npm test                           # after each change; commit the build with the source
 ```
 
-`npm test` covers the page's layout and comparisons, its translations, and the server. With InfiniEvolve
-installed in the same environment, `tests/test_with_infinievolve.py` also runs the page on a real campaign,
-InfiniEvolve's golf example (`PYTHON=path/to/python npm test` picks the interpreter).
+`npm test` covers the page's layout and comparisons, its translations, and the server. With ELLIS
+installed in the same environment, `tests/test_with_ellis.py` also runs the page on a real campaign,
+ELLIS's golf example (`PYTHON=path/to/python npm test` picks the interpreter).
 
 ## Licence
 

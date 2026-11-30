@@ -22,7 +22,7 @@ def write(path: Path, data) -> None:
 
 
 def campaign(root: Path) -> Path:
-    """An InfiniEvolve campaign: a baseline, two sessions from it, one running, a duplicate, a flagged one."""
+    """An ELLIS campaign: a baseline, two sessions from it, one running, a duplicate, a flagged one."""
     task = root / "tasks" / "golf"
     write(root / "config.yaml", "campaign: {adapter: local, tasks: [golf]}\n")
     write(task / "task.json", {"declaration": {"rank_by": "bytes", "metrics": {
@@ -45,7 +45,7 @@ def campaign(root: Path) -> Path:
 
 
 class SnapshotTest(unittest.TestCase):
-    def test_a_campaign_in_the_infinievolve_layout(self):
+    def test_a_campaign_in_the_ellis_layout(self):
         with tempfile.TemporaryDirectory() as temp:
             data = snapshot(campaign(Path(temp) / "run"))
             self.assertEqual(data["format"], "infinievolve-campaign")
