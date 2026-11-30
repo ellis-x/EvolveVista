@@ -545,7 +545,7 @@ function Campaign() {
     <header>
       <div className="campaign-title">
         <div className="campaign-name"><a className="brand" href="./">EvolveVista</a><span aria-hidden="true">/</span>
-          <h1>{data?.campaign ?? t('InfiniEvolve campaign')}</h1></div>
+          <h1>{data?.campaign ?? t('ELLIS campaign')}</h1></div>
         <p className="campaign-meta">{data ? <><TaskCounts tasks={tasks} />
           {costs?.state === 'ok' && costs.cost > 0 && <span className="campaign-cost" title={t('What OpenRouter charged for the model calls of every session so far')}>
             {t('{cost} on OpenRouter', { cost: (costs.complete ? '' : '≥ ') + usd(costs.cost) })}</span>}

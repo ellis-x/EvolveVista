@@ -1,4 +1,4 @@
-/** An InfiniEvolve campaign, as integrations/infinievolve/campaign_snapshot.py writes it, and what the campaign
+/** An ELLIS campaign, as ellis.snapshot (or this package's campaign.py) writes it, and what the campaign
  * view derives from it: the lineage laid out as a tree, each node against its parent, and the best-so-far curve. */
 
 export interface CampaignFlag { name: string; level: 'soft' | 'hard' | 'void'; note: string }
@@ -20,11 +20,11 @@ export interface CampaignMetric { name: string; direction: 'max' | 'min'; scale:
   /** values worth a line on the curve, such as a known best solution's; they never rank */
   marks: { label: string; value: number }[] }
 export interface CampaignTask { name: string; metric: CampaignMetric; nodes: CampaignNode[]; stopped: string | null; paused: string | null }
-export interface CampaignSnapshot { format: 'infinievolve-campaign'; version: 1; campaign: string; stamp: string; tasks: CampaignTask[] }
+export interface CampaignSnapshot { format: 'infinievolve-campaign' | 'ellis-campaign'; version: 1; campaign: string; stamp: string; tasks: CampaignTask[] }
 
 export function parseSnapshot(data: unknown): CampaignSnapshot {
   const s = data as CampaignSnapshot;
-  if (!s || s.format !== 'infinievolve-campaign' || s.version !== 1 || !Array.isArray(s.tasks)) throw new Error('Not an InfiniEvolve campaign snapshot.');
+  if (!s || (s.format !== 'infinievolve-campaign' && s.format !== 'ellis-campaign') || s.version !== 1 || !Array.isArray(s.tasks)) throw new Error('Not an ELLIS campaign snapshot.');
   for (const t of s.tasks) {
     if (!t || typeof t.name !== 'string' || !t.metric || !Array.isArray(t.nodes)) throw new Error('A task in the snapshot is malformed.');
     const marks: unknown = t.metric.marks;
