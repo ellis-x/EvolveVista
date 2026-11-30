@@ -19,7 +19,7 @@ export const serverMessages = {
   unreachable: 'Cannot connect to the API. Check the URL, network connection, and whether the service allows browser access through CORS.',
   thinking: 'The model spent its whole output allowance thinking and wrote no answer. Try a model with a larger output limit, or a smaller session.',
   stalled: 'The model stopped writing while continuing a cut answer. Try again, or a model with a larger output limit.',
-  old: 'This server cannot analyse sessions yet. Restart it with the current version: infinievolve watch <campaign>, or serve_campaign.py.',
+  old: 'This server cannot analyse sessions yet. Restart it with the current version: ellis watch <campaign>, or serve_campaign.py.',
 };
 export const OLD_SERVER = serverMessages.old;
 const OUT_THINKING = serverMessages.thinking, STALLED = serverMessages.stalled;
